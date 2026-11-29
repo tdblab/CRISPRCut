@@ -21,16 +21,16 @@ const t = (name, ok, extra) => {
 const SPECIES = [
   { id: "bicyclus", species: "Bicyclus anynana", common: "squinting bush brown",
     url: "sp://bicyclus/", assembly: "ilBicAnyn1.1", genome_mb: 457,
-    genes: 13577, guides: 135723, clean_pct: 93.7 },
+    genes: 13577, guides: 135723, top_pct: 93.7 },
   { id: "zebrafish", species: "Danio rerio", common: "zebrafish",
     url: "sp://zebrafish/", assembly: "GRCz13ab", genome_mb: 1455,
-    genes: 28554, guides: 285397, clean_pct: 88.4 },
+    genes: 28554, guides: 285397, top_pct: 88.4 },
   { id: "killifish", species: "Nothobranchius furzeri", common: "turquoise killifish",
     url: "sp://killifish/", assembly: "NfurGRZ-RIMD1", genome_mb: 1479,
-    genes: 24472, guides: 244674, clean_pct: 87.8 },
+    genes: 24472, guides: 244674, top_pct: 87.8 },
   { id: "seabass", species: "Lates calcarifer", common: "Asian sea bass",
     url: "sp://seabass/", assembly: "TLL_Latcal_v3", genome_mb: 676,
-    genes: 25237, guides: 252329, clean_pct: 87.2 },
+    genes: 25237, guides: 252329, top_pct: 87.2 },
   { id: "ghost", species: "Nothing here", common: "unreachable",
     url: "sp://missing/", assembly: "x", genome_mb: 1, genes: 1, guides: 1 },
 ];
@@ -97,8 +97,14 @@ const $ = (s) => window.document.querySelector(s);
   t("card shows gene counts", /13,577/.test(window.document.body.textContent));
   t("card links to its species site",
     cards.length > 0 && cards[0].getAttribute("href") === "sp://bicyclus/");
-  t("clean share explained",
-    /no off-target site/.test($("#note").textContent.replace(/\s+/g, " ")));
+  // the number on the cards and the sentence explaining it must agree: the
+  // top band counts sequence quality too, not off-targets alone
+  const note = $("#note").textContent.replace(/\s+/g, " ");
+  t("the top band is explained, including the sequence score",
+    /Top band/.test(note) && /no off-target site/.test(note)
+    && /sequence quality/.test(note), note.slice(0, 90));
+  t("the cards label that number the same way",
+    /Top band/.test(window.document.querySelector(".card").textContent));
 
   const type = async (q, ms) => {
     const box = $("#q");

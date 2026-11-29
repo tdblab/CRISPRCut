@@ -1,6 +1,6 @@
 # Deploying CrispCut with GitHub Desktop
 
-Five repositories under `tdblab`: one hub and four species. Each species is
+Thirteen repositories under `tdblab`: one hub and twelve species. Each species is
 separate because one genome runs to hundreds of megabytes, and GitHub
 recommends a repository stay under about 1 GB.
 
@@ -9,19 +9,27 @@ Your GitHub Pages is served on your own domain, so everything appears under
 your `tdblab.github.io` repository, not on any of these, so nothing below
 touches it.
 
-| Repository | What it holds | Address | Unpacked |
-| --- | --- | --- | --- |
-| `CrispCut` | the hub, no gene data | /CrispCut/ | 116 KB |
-| `crispcut-bicyclus` | *Bicyclus anynana* | /crispcut-bicyclus/ | 268 MB |
-| `crispcut-zebrafish` | *Danio rerio* | /crispcut-zebrafish/ | 607 MB |
-| `crispcut-killifish` | *Nothobranchius furzeri* | /crispcut-killifish/ | 527 MB |
-| `crispcut-seabass` | *Lates calcarifer* | /crispcut-seabass/ | 535 MB |
+| Repository | Species | Address |
+| --- | --- | --- |
+| `CrispCut` | the hub, no gene data | /CrispCut/ |
+| `crispcut-bicyclus` | *Bicyclus anynana* | /crispcut-bicyclus/ |
+| `crispcut-zebrafish` | *Danio rerio* | /crispcut-zebrafish/ |
+| `crispcut-killifish` | *Nothobranchius furzeri* | /crispcut-killifish/ |
+| `crispcut-seabass` | *Lates calcarifer* | /crispcut-seabass/ |
+| `crispcut-drosophila` | *Drosophila melanogaster* | /crispcut-drosophila/ |
+| `crispcut-aedes` | *Aedes aegypti* | /crispcut-aedes/ |
+| `crispcut-anopheles` | *Anopheles gambiae* | /crispcut-anopheles/ |
+| `crispcut-silkmoth` | *Bombyx mori* | /crispcut-silkmoth/ |
+| `crispcut-monarch` | *Danaus plexippus* | /crispcut-monarch/ |
+| `crispcut-heliconius` | *Heliconius melpomene* | /crispcut-heliconius/ |
+| `crispcut-papilio-machaon` | *Papilio machaon* | /crispcut-papilio-machaon/ |
+| `crispcut-papilio-xuthus` | *Papilio xuthus* | /crispcut-papilio-xuthus/ |
 
 The hub keeps the `CrispCut` name your live site already uses, so every link
 you have shared keeps working and now opens the page that lists all four
 species. Bicyclus moves to its own repository.
 
-The four species names must match exactly, because the hub's `species.js`
+The species folder names must match exactly, because the hub's `species.js`
 points at those addresses.
 
 ## Step 1: turn the existing CrispCut repo into the hub
@@ -53,7 +61,7 @@ replacing its contents with the hub, keeping the same repository and address.
 Pages is already switched on for this repository, so there is nothing to
 configure.
 
-## Step 2: the four species, same recipe each time
+## Step 2: the species, same recipe each time
 
 Do these one at a time. Bicyclus first, so the hub has something to find.
 
@@ -66,7 +74,15 @@ Do these one at a time. Bicyclus first, so the hub has something to find.
    | `crispcut-zebrafish.zip` | `site-zf` | `crispcut-zebrafish` |
    | `crispcut-killifish.zip` | `site-kf` | `crispcut-killifish` |
    | `crispcut-seabass.zip` | `site-sb` | `crispcut-seabass` |
-
+   | `crispcut-drosophila.zip` | `site-dm` | `crispcut-drosophila` |
+   | `crispcut-aedes.zip` | `site-aa` | `crispcut-aedes` |
+   | `crispcut-anopheles.zip` | `site-ag` | `crispcut-anopheles` |
+   | `crispcut-silkmoth.zip` | `site-bm` | `crispcut-silkmoth` |
+   | `crispcut-monarch.zip` | `site-dp` | `crispcut-monarch` |
+   | `crispcut-heliconius.zip` | `site-hm` | `crispcut-heliconius` |
+   | `crispcut-papilio-machaon.zip` | `site-pm` | `crispcut-papilio-machaon` |
+   | `crispcut-papilio-xuthus.zip` | `site-px` | `crispcut-papilio-xuthus` |
+   
    Put it next to your other repositories, in the same folder `CrispCut` sits in.
 2. In GitHub Desktop: **File → Add local repository**, **Choose...**, pick that
    folder.
@@ -87,7 +103,7 @@ Do these one at a time. Bicyclus first, so the hub has something to find.
 8. Wait a minute or two, then open its address, for example
    `https://tirthadasbanerjee.com/crispcut-bicyclus/`.
 
-Repeat for zebrafish, killifish and sea bass.
+Repeat for each remaining species in the table above. They are independent, so you can stop after a few and carry on another day; the hub shows whichever are up and offers a direct link for the rest.
 
 Zebrafish will warn that `data/guides_top.tsv` is 55.7 MB. Git warns above
 50 MiB and the push still goes through; the hard limit is 100 MiB.

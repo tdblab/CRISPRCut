@@ -133,13 +133,15 @@ function cards() {
         <dt>Genes</dt><dd>${num(sp.genes)}</dd>
         <dt>Guides</dt><dd>${num(sp.guides)}</dd>
         <dt>Assembly</dt><dd>${esc(sp.assembly || "")}, ${num(sp.genome_mb)} Mb</dd>
-        ${sp.clean_pct ? `<dt>Clean</dt><dd>${sp.clean_pct}% of genes</dd>` : ""}
+        ${sp.top_pct ? `<dt>Top band</dt><dd>${sp.top_pct}% of genes</dd>` : ""}
       </dl>
       <p class="go">Open ${esc(sp.common || sp.species)}</p>
     </a>`).join("")}</div>`;
   $("#note").innerHTML = `${state.species.length} species.
-    <b>Clean</b> means the share of genes with at least one guide that has no
-    off-target site anywhere in that genome within two mismatches.`;
+    <b>Top band</b> is the share of genes with at least one guide that has no
+    off-target site anywhere in that genome within two mismatches and also
+    scores well on sequence quality. Searching loads each species' gene list as
+    it is needed.`;
 }
 
 function tier(g) {
@@ -253,8 +255,9 @@ function startup(list) {
     pull();
   };
   box.addEventListener("input", run);
-  // Warm the indexes up so the first search is instant.
-  pull();
+  // Gene lists are a megabyte or two each, so with a dozen species it would be
+  // rude to fetch them all just because someone opened the page. Nothing is
+  // fetched until the first search, and each species appears as it arrives.
   setTimeout(() => box.focus(), 30);
 }
 
