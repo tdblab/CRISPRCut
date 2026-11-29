@@ -91,9 +91,12 @@ is what goes wrong if the folder is split up. The second renders this page
 against the real species sites on disk and checks the cards, the cross-species
 search, the links out, and what happens when a species cannot be reached.
 
+<<<<<<< HEAD
 ## Hosting on GitHub Pages
 
 1. Create a repository named `crispcut` and push this folder at its root.
 2. Open **Settings → Pages**, set **Source** to *Deploy from a branch*, branch
    `main`, folder `/ (root)`, and save.
 3. The page appears at `https://tdblab.github.io/crispcut/` within a minute.
+=======
+>>>>>>> d1303dc8c57b76da182622aa8cddee9c000c8fc1
