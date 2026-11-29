@@ -36,6 +36,7 @@ const SPECIES = [
 ];
 
 const errors = [];
+const fetched = [];
 const vc = new VirtualConsole();
 vc.on("jsdomError", (e) => errors.push("jsdomError: " + e.message));
 vc.on("error", (...a) => errors.push("console.error: " + a.join(" ")));
@@ -63,6 +64,7 @@ window.document.createElement = (tag) => {
     set: (v) => {
       src = String(v);
       setTimeout(() => {
+        fetched.push(src);
         let p = null;
         for (const [prefix, dir] of Object.entries(SITES)) {
           if (src.startsWith(prefix)) p = path.join(dir, src.slice(prefix.length));
@@ -128,11 +130,48 @@ const $ = (s) => window.document.querySelector(s);
   t("killifish reached", /Nothobranchius/.test(o()));
   t("sea bass reached", /Lates calcarifer/.test(o()));
 
-  t("a species that cannot be reached is reported", /Could not reach/.test(o()),
+  t("a species that cannot be reached is reported", /No answer yet from/.test(o()),
     o().slice(-80));
+  t("the reason given is a pending build, not a local folder",
+    /build is still running|not responding/.test(o())
+    && !/folder on your machine/.test(o()),
+    o().slice(-120));
 
   await type("zzzzqqqnotagene");
   t("no match handled", /Nothing matched/.test(o()));
+
+  // A site published moments ago must fill in by itself, with no reload.
+  // First prove the page has really given up on it, then make it reachable.
+  await type("Dll", 2500);
+  const stillMissing = /No answer yet from[^<]*Nothing here/.test(
+    $("#out").innerHTML.replace(/\s+/g, " "))
+    || /Nothing here/.test(o().match(/No answer yet from[^.]*/)?.[0] || "");
+  t("the page reports the unreachable species before it comes up", stillMissing,
+    (o().match(/No answer yet from[^.]*/) || [""])[0].slice(0, 70));
+  // the missing species must still offer a way through to its own site
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const links = [...$("#out").querySelectorAll("a.hit")].map(
+    (a) => a.getAttribute("href"));
+  t("an absent species still offers its own site, carrying the query",
+    links.some((h) => /^sp:\/\/missing\/#\/search\/Dll$/.test(h)),
+    links.filter((h) => h.includes("search")).join(" ") || "none");
+  t("that offer names the species", /Nothing here/.test(o()));
+
+  SITES["sp://missing/"] = process.argv[3] || "/home/claude/site";
+  let healed = false;
+  for (let i = 0; i < 25; i++) {
+    await sleep(2000);
+    const ghostHit = [...$("#out").querySelectorAll("a.hit")].some(
+      (a) => /^sp:\/\/missing\/#\/gene\//.test(a.getAttribute("href")));
+    if (ghostHit && !/No answer yet from/.test(o())) { healed = true; break; }
+  }
+  t("a species that comes up late is picked up with no reload", healed,
+    `${$("#out").querySelectorAll(".sp-head").length} groups after retry`);
+  t("and it is no longer listed as unreachable", !/No answer yet from/.test(o()));
+  t("a retry fetches afresh rather than reusing a cached failure",
+    fetched.some((u) => /\?r=\d+\./.test(u)),
+    fetched.filter((u) => u.includes("?r=")).slice(0, 1).join("") || "no retry yet");
+  delete SITES["sp://missing/"];
 
   await type("");
   t("clearing the box brings the cards back",

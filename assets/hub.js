@@ -15,7 +15,16 @@ const num = (n) => (n == null ? "" : n.toLocaleString("en-US"));
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
   { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const state = { species: [], loaded: new Map(), failed: new Set() };
+const state = {
+  species: [], loaded: new Map(),
+  // A species that does not answer is not written off: a site can be mid
+  // build, or just slow. Each failure is remembered with its time so the page
+  // can try again by itself, and heal without anyone reloading it.
+  failedAt: new Map(), tries: new Map(), retryTimer: null,
+};
+const RETRY_AFTER = 12000;   // leave it this long before trying again
+const MAX_TRIES = 10;        // then stop, so a missing site is not hammered
+const isLocal = location.protocol === "file:";
 let inbox = [];
 
 /* Both the registry and the species data files call this. */
@@ -56,14 +65,35 @@ function loadSpecies(sp) {
     if (state.loaded.has(sp.id)) return state.loaded.get(sp.id);
     // data defaults to the site itself, and is separate so the gene list can
     // be served from somewhere other than the page it links to.
-    return loadScript((sp.data || sp.url) + "data/search.js").then((got) => {
+    // A site that was still building when this page first asked may have left
+    // a failure cached in the browser. Retries carry a throwaway parameter so
+    // they fetch afresh; the first attempt stays plain and cacheable.
+    const tries = state.tries.get(sp.id) || 0;
+    const bust = tries ? `?r=${tries}.${Date.now()}` : "";
+    return loadScript((sp.data || sp.url) + "data/search.js" + bust).then((got) => {
       const hit = got.find(([k]) => k === "search");
       const rows = (hit && hit[1] && hit[1].g) || [];
       state.loaded.set(sp.id, rows);
       return rows;
-    }).catch((e) => { state.failed.add(sp.id); throw e; });
+    }).catch((e) => {
+      state.failedAt.set(sp.id, Date.now());
+      state.tries.set(sp.id, (state.tries.get(sp.id) || 0) + 1);
+      throw e;
+    });
   }).catch(() => null);
   return chain;
+}
+
+/* Worth another go? Only after a pause, and not forever. */
+function mayRetry(sp) {
+  if (state.loaded.has(sp.id)) return false;
+  if ((state.tries.get(sp.id) || 0) >= MAX_TRIES) return false;
+  const last = state.failedAt.get(sp.id);
+  return !last || Date.now() - last >= RETRY_AFTER;
+}
+
+function pendingNow() {
+  return state.species.filter((sp) => !state.loaded.has(sp.id));
 }
 
 /* --------------------------------------------------------------- matching */
@@ -140,19 +170,45 @@ function renderResults(q) {
           <span class="mono" style="font-size:13px;color:var(--ink3)">${esc(g[0])}</span>
         </a>`).join("")}`);
   }
-  const miss = state.species.filter((sp) => state.failed.has(sp.id));
-  const pending = state.species.filter(
-    (sp) => !state.loaded.has(sp.id) && !state.failed.has(sp.id));
+  // Anyone searching for a fish gene must not conclude the fish is missing
+  // because its index has not arrived. Each absent species gets its own block
+  // with a link that runs the same search on that species' own site.
+  for (const sp of pendingNow()) {
+    const why = state.failedAt.has(sp.id) ? "not answering yet" : "still loading";
+    blocks.push(`
+      <div class="sp-head">
+        <h2>${esc(sp.species)}</h2>
+        <span>${why}</span>
+      </div>
+      <a class="hit" href="${esc(sp.url)}#/search/${encodeURIComponent(q)}">
+        <span class="ring"></span>
+        <span class="nm">Search <b>${esc(q)}</b> on the
+          ${esc(sp.common || sp.species)} site</span>
+      </a>`);
+  }
+
+  const waiting = pendingNow().filter((sp) => !state.failedAt.has(sp.id));
+  const miss = pendingNow().filter((sp) => state.failedAt.has(sp.id));
+  const givenUp = miss.filter((sp) => (state.tries.get(sp.id) || 0) >= MAX_TRIES);
   let foot = "";
-  if (pending.length) {
-    foot += `<p class="msg">Still loading ${pending.map(
+  if (waiting.length) {
+    foot += `<p class="msg">Still loading ${waiting.map(
       (s) => esc(s.species)).join(", ")}.</p>`;
   }
   if (miss.length) {
-    foot += `<p class="msg">Could not reach ${miss.map(
-      (s) => esc(s.species)).join(", ")}. Searching every species at once needs
-      the published sites, so it does not work from a folder on your own
-      machine. You can still open that species directly.</p>`;
+    const names = miss.map((s) => esc(s.species)).join(", ");
+    foot += `<p class="msg">No answer yet from ${names}. ${
+      isLocal
+        ? `This page is open from a folder on your machine, and searching every
+           species at once needs their published sites. Open a species directly
+           instead.`
+        : givenUp.length === miss.length
+          ? `Those sites are not responding. If one was published in the last few
+             minutes its build may still be running, so reload this page
+             shortly.`
+          : `Usually that means the site was published very recently and its
+             build is still running. This page keeps trying, so the results fill
+             in on their own.`}</p>`;
   }
   out.innerHTML = `<div class="results">${
     total ? blocks.join("")
@@ -165,22 +221,40 @@ function startup(list) {
   cards();
   const box = $("#q");
   let last = "";
+
+  const pull = () => {
+    state.species.forEach((sp) => {
+      if (!mayRetry(sp)) return;
+      loadSpecies(sp).then(() => { if (last) renderResults(last); });
+    });
+    schedule();
+  };
+
+  /* While a species is still missing and worth retrying, keep a slow timer
+     going. A site published a minute ago comes good without a reload. */
+  const schedule = () => {
+    if (state.retryTimer) return;
+    const more = state.species.some(
+      (sp) => !state.loaded.has(sp.id)
+              && (state.tries.get(sp.id) || 0) < MAX_TRIES);
+    if (!more || isLocal) return;
+    state.retryTimer = setTimeout(() => {
+      state.retryTimer = null;
+      pull();
+      if (last) renderResults(last);
+    }, RETRY_AFTER);
+  };
+
   const run = () => {
     const q = box.value.trim();
     last = q;
     if (!q) { cards(); return; }
     renderResults(q);
-    // Pull in whatever is not here yet, then redraw with the same query.
-    state.species.forEach((sp) => {
-      if (state.loaded.has(sp.id) || state.failed.has(sp.id)) return;
-      loadSpecies(sp).then(() => { if (last === q) renderResults(q); });
-    });
+    pull();
   };
   box.addEventListener("input", run);
   // Warm the indexes up so the first search is instant.
-  state.species.forEach((sp) => loadSpecies(sp).then(() => {
-    if (last) renderResults(last);
-  }));
+  pull();
   setTimeout(() => box.focus(), 30);
 }
 
