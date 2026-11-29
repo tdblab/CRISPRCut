@@ -16,12 +16,23 @@ Live at **https://tirthadasbanerjee.com/CrispCut/**
 
 ## The species
 
-| Species | Common name | Genes | Repository | Site |
-| --- | --- | --- | --- | --- |
-| *Bicyclus anynana* | squinting bush brown | 13,577 | `tdblab/crispcut-bicyclus` | https://tirthadasbanerjee.com/crispcut-bicyclus/ |
-| *Danio rerio* | zebrafish | 28,554 | `tdblab/crispcut-zebrafish` | https://tirthadasbanerjee.com/crispcut-zebrafish/ |
-| *Nothobranchius furzeri* | turquoise killifish | 24,472 | `tdblab/crispcut-killifish` | https://tirthadasbanerjee.com/crispcut-killifish/ |
-| *Lates calcarifer* | Asian sea bass | 25,237 | `tdblab/crispcut-seabass` | https://tirthadasbanerjee.com/crispcut-seabass/ |
+12 species, 198,816 genes, 1,987,136 guides.
+
+
+| Species | Common name | Assembly | Genome | Genes | Repository |
+| --- | --- | --- | --- | --- | --- |
+| *Bicyclus anynana* | squinting bush brown | ilBicAnyn1.1 | 457 Mb | 13,577 | [`tdblab/crispcut-bicyclus`](https://tirthadasbanerjee.com/crispcut-bicyclus/) |
+| *Danio rerio* | zebrafish | GRCz13ab | 1,455 Mb | 28,554 | [`tdblab/crispcut-zebrafish`](https://tirthadasbanerjee.com/crispcut-zebrafish/) |
+| *Nothobranchius furzeri* | turquoise killifish | NfurGRZ-RIMD1 | 1,479 Mb | 24,472 | [`tdblab/crispcut-killifish`](https://tirthadasbanerjee.com/crispcut-killifish/) |
+| *Lates calcarifer* | Asian sea bass | TLL_Latcal_v3 | 676 Mb | 25,237 | [`tdblab/crispcut-seabass`](https://tirthadasbanerjee.com/crispcut-seabass/) |
+| *Drosophila melanogaster* | fruit fly | Release 6 plus ISO1 MT | 144 Mb | 13,985 | [`tdblab/crispcut-drosophila`](https://tirthadasbanerjee.com/crispcut-drosophila/) |
+| *Aedes aegypti* | yellow fever mosquito | AaegL5.0 | 1,279 Mb | 14,623 | [`tdblab/crispcut-aedes`](https://tirthadasbanerjee.com/crispcut-aedes/) |
+| *Anopheles gambiae* | African malaria mosquito | idAnoGambNW_F1_1 | 264 Mb | 12,517 | [`tdblab/crispcut-anopheles`](https://tirthadasbanerjee.com/crispcut-anopheles/) |
+| *Bombyx mori* | domestic silkmoth | ASM3026992v2 | 462 Mb | 13,458 | [`tdblab/crispcut-silkmoth`](https://tirthadasbanerjee.com/crispcut-silkmoth/) |
+| *Danaus plexippus* | monarch butterfly | MEX_DaPlex | 245 Mb | 12,804 | [`tdblab/crispcut-monarch`](https://tirthadasbanerjee.com/crispcut-monarch/) |
+| *Heliconius melpomene* | postman butterfly | ASM5695672v1 | 298 Mb | 13,646 | [`tdblab/crispcut-heliconius`](https://tirthadasbanerjee.com/crispcut-heliconius/) |
+| *Papilio machaon* | common yellow swallowtail | ilPapMach1.1 | 252 Mb | 13,379 | [`tdblab/crispcut-papilio-machaon`](https://tirthadasbanerjee.com/crispcut-papilio-machaon/) |
+| *Papilio xuthus* | Asian swallowtail butterfly | Pxut_1.1 | 224 Mb | 12,564 | [`tdblab/crispcut-papilio-xuthus`](https://tirthadasbanerjee.com/crispcut-papilio-xuthus/) |
 
 ## Deploying
 
