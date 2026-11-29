@@ -134,6 +134,30 @@ __cc("species", [
     "top_pct": 91.6
   },
   {
+    "id": "human",
+    "species": "Homo sapiens",
+    "common": "human",
+    "url": "https://tirthadasbanerjee.com/crispcut-human/",
+    "repo": "tdblab/crispcut-human",
+    "assembly": "GRCh38.p14",
+    "genome_mb": 3298,
+    "genes": 24098,
+    "guides": 240074,
+    "top_pct": 54.3
+  },
+  {
+    "id": "mouse",
+    "species": "Mus musculus",
+    "common": "house mouse",
+    "url": "https://tirthadasbanerjee.com/crispcut-mouse/",
+    "repo": "tdblab/crispcut-mouse",
+    "assembly": "GRCm39",
+    "genome_mb": 2728,
+    "genes": 22835,
+    "guides": 227744,
+    "top_pct": 67.4
+  },
+  {
     "id": "papilio-machaon",
     "species": "Papilio machaon",
     "common": "common yellow swallowtail",

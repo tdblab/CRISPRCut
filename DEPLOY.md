@@ -1,6 +1,6 @@
 # Deploying CrispCut with GitHub Desktop
 
-Thirteen repositories under `tdblab`: one hub and twelve species. Each species is
+Fifteen repositories under `tdblab`: one hub and fourteen species. Each species is
 separate because one genome runs to hundreds of megabytes, and GitHub
 recommends a repository stay under about 1 GB.
 
@@ -9,21 +9,23 @@ Your GitHub Pages is served on your own domain, so everything appears under
 your `tdblab.github.io` repository, not on any of these, so nothing below
 touches it.
 
-| Repository | Species | Address |
+| Repository | Species | Unzips to |
 | --- | --- | --- |
-| `CrispCut` | the hub, no gene data | /CrispCut/ |
-| `crispcut-bicyclus` | *Bicyclus anynana* | /crispcut-bicyclus/ |
-| `crispcut-zebrafish` | *Danio rerio* | /crispcut-zebrafish/ |
-| `crispcut-killifish` | *Nothobranchius furzeri* | /crispcut-killifish/ |
-| `crispcut-seabass` | *Lates calcarifer* | /crispcut-seabass/ |
-| `crispcut-drosophila` | *Drosophila melanogaster* | /crispcut-drosophila/ |
-| `crispcut-aedes` | *Aedes aegypti* | /crispcut-aedes/ |
-| `crispcut-anopheles` | *Anopheles gambiae* | /crispcut-anopheles/ |
-| `crispcut-silkmoth` | *Bombyx mori* | /crispcut-silkmoth/ |
-| `crispcut-monarch` | *Danaus plexippus* | /crispcut-monarch/ |
-| `crispcut-heliconius` | *Heliconius melpomene* | /crispcut-heliconius/ |
-| `crispcut-papilio-machaon` | *Papilio machaon* | /crispcut-papilio-machaon/ |
-| `crispcut-papilio-xuthus` | *Papilio xuthus* | /crispcut-papilio-xuthus/ |
+| `CrispCut` | the hub, no gene data | `crispcut` |
+| `crispcut-bicyclus` | *Bicyclus anynana* | `site` |
+| `crispcut-zebrafish` | *Danio rerio* | `site-zf` |
+| `crispcut-killifish` | *Nothobranchius furzeri* | `site-kf` |
+| `crispcut-seabass` | *Lates calcarifer* | `site-sb` |
+| `crispcut-drosophila` | *Drosophila melanogaster* | `site-dm` |
+| `crispcut-aedes` | *Aedes aegypti* | `site-aa` |
+| `crispcut-anopheles` | *Anopheles gambiae* | `site-ag` |
+| `crispcut-silkmoth` | *Bombyx mori* | `site-bm` |
+| `crispcut-monarch` | *Danaus plexippus* | `site-dp` |
+| `crispcut-heliconius` | *Heliconius melpomene* | `site-hm` |
+| `crispcut-human` | *Homo sapiens* | `site-hs` |
+| `crispcut-mouse` | *Mus musculus* | `site-mm` |
+| `crispcut-papilio-machaon` | *Papilio machaon* | `site-pm` |
+| `crispcut-papilio-xuthus` | *Papilio xuthus* | `site-px` |
 
 The hub keeps the `CrispCut` name your live site already uses, so every link
 you have shared keeps working and now opens the page that lists all four
@@ -80,9 +82,11 @@ Do these one at a time. Bicyclus first, so the hub has something to find.
    | `crispcut-silkmoth.zip` | `site-bm` | `crispcut-silkmoth` |
    | `crispcut-monarch.zip` | `site-dp` | `crispcut-monarch` |
    | `crispcut-heliconius.zip` | `site-hm` | `crispcut-heliconius` |
+   | `crispcut-human.zip` | `site-hs` | `crispcut-human` |
+   | `crispcut-mouse.zip` | `site-mm` | `crispcut-mouse` |
    | `crispcut-papilio-machaon.zip` | `site-pm` | `crispcut-papilio-machaon` |
    | `crispcut-papilio-xuthus.zip` | `site-px` | `crispcut-papilio-xuthus` |
-   
+
    Put it next to your other repositories, in the same folder `CrispCut` sits in.
 2. In GitHub Desktop: **File → Add local repository**, **Choose...**, pick that
    folder.
