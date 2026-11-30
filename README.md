@@ -1,4 +1,5 @@
-<p align="center"><img src="assets/logo.svg" alt="CRISPRCut" width="360"></p>
+<img width="1120" height="300" alt="crisprcut-logo@2x" src="https://github.com/user-attachments/assets/940d15f0-214e-451c-a9f7-9e00695e539c" />
+
 
 # CRISPRCut
 
