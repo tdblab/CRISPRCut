@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/logo.svg" alt="CrispCut" width="360"></p>
+<p align="center"><img src="assets/logo.svg" alt="CRISPRCut" width="360"></p>
 
-# CrispCut
+# CRISPRCut
 
 Precomputed, off-target-verified SpCas9 guides for every protein-coding gene of
 a genome, each one paired with primers for amplicon sequencing. Built for
@@ -12,7 +12,7 @@ would not sit together comfortably. This page loads the gene list of every
 species and searches all of them at once, then sends you to the species site
 that has the guides.
 
-Live at **https://tirthadasbanerjee.com/CrispCut/**
+Live at **https://tirthadasbanerjee.com/CRISPRCut/**
 
 ## The species
 
@@ -20,20 +20,20 @@ Live at **https://tirthadasbanerjee.com/CrispCut/**
 
 | Species | Common name | Assembly | Genome | Genes | Guides | Repository |
 | --- | --- | --- | --- | --- | --- | --- |
-| *Bicyclus anynana* | squinting bush brown | ilBicAnyn1.1 | 457 Mb | 13,577 | 135,723 | [`tdblab/crispcut-bicyclus`](https://tirthadasbanerjee.com/crispcut-bicyclus/) |
-| *Danio rerio* | zebrafish | GRCz13ab | 1,455 Mb | 28,554 | 285,397 | [`tdblab/crispcut-zebrafish`](https://tirthadasbanerjee.com/crispcut-zebrafish/) |
-| *Nothobranchius furzeri* | turquoise killifish | NfurGRZ-RIMD1 | 1,479 Mb | 24,472 | 244,674 | [`tdblab/crispcut-killifish`](https://tirthadasbanerjee.com/crispcut-killifish/) |
-| *Lates calcarifer* | Asian sea bass | TLL_Latcal_v3 | 676 Mb | 25,237 | 252,329 | [`tdblab/crispcut-seabass`](https://tirthadasbanerjee.com/crispcut-seabass/) |
-| *Drosophila melanogaster* | fruit fly | Release 6 plus ISO1 MT | 144 Mb | 13,985 | 139,508 | [`tdblab/crispcut-drosophila`](https://tirthadasbanerjee.com/crispcut-drosophila/) |
-| *Aedes aegypti* | yellow fever mosquito | AaegL5.0 | 1,279 Mb | 14,623 | 146,204 | [`tdblab/crispcut-aedes`](https://tirthadasbanerjee.com/crispcut-aedes/) |
-| *Anopheles gambiae* | African malaria mosquito | idAnoGambNW_F1_1 | 264 Mb | 12,517 | 125,147 | [`tdblab/crispcut-anopheles`](https://tirthadasbanerjee.com/crispcut-anopheles/) |
-| *Bombyx mori* | domestic silkmoth | ASM3026992v2 | 462 Mb | 13,458 | 134,509 | [`tdblab/crispcut-silkmoth`](https://tirthadasbanerjee.com/crispcut-silkmoth/) |
-| *Danaus plexippus* | monarch butterfly | MEX_DaPlex | 245 Mb | 12,804 | 127,986 | [`tdblab/crispcut-monarch`](https://tirthadasbanerjee.com/crispcut-monarch/) |
-| *Heliconius melpomene* | postman butterfly | ASM5695672v1 | 298 Mb | 13,646 | 136,369 | [`tdblab/crispcut-heliconius`](https://tirthadasbanerjee.com/crispcut-heliconius/) |
-| *Homo sapiens* | human | GRCh38.p14 | 3,298 Mb | 24,098 | 240,074 | [`tdblab/crispcut-human`](https://tirthadasbanerjee.com/crispcut-human/) |
-| *Mus musculus* | house mouse | GRCm39 | 2,728 Mb | 22,835 | 227,744 | [`tdblab/crispcut-mouse`](https://tirthadasbanerjee.com/crispcut-mouse/) |
-| *Papilio machaon* | common yellow swallowtail | ilPapMach1.1 | 252 Mb | 13,379 | 133,715 | [`tdblab/crispcut-papilio-machaon`](https://tirthadasbanerjee.com/crispcut-papilio-machaon/) |
-| *Papilio xuthus* | Asian swallowtail butterfly | Pxut_1.1 | 224 Mb | 12,564 | 125,575 | [`tdblab/crispcut-papilio-xuthus`](https://tirthadasbanerjee.com/crispcut-papilio-xuthus/) |
+| *Bicyclus anynana* | squinting bush brown | ilBicAnyn1.1 | 457 Mb | 13,577 | 135,723 | [`tdblab/crisprcut-bicyclus`](https://tirthadasbanerjee.com/crisprcut-bicyclus/) |
+| *Danio rerio* | zebrafish | GRCz13ab | 1,455 Mb | 28,554 | 285,397 | [`tdblab/crisprcut-zebrafish`](https://tirthadasbanerjee.com/crisprcut-zebrafish/) |
+| *Nothobranchius furzeri* | turquoise killifish | NfurGRZ-RIMD1 | 1,479 Mb | 24,472 | 244,674 | [`tdblab/crisprcut-killifish`](https://tirthadasbanerjee.com/crisprcut-killifish/) |
+| *Lates calcarifer* | Asian sea bass | TLL_Latcal_v3 | 676 Mb | 25,237 | 252,329 | [`tdblab/crisprcut-seabass`](https://tirthadasbanerjee.com/crisprcut-seabass/) |
+| *Drosophila melanogaster* | fruit fly | Release 6 plus ISO1 MT | 144 Mb | 13,985 | 139,508 | [`tdblab/crisprcut-drosophila`](https://tirthadasbanerjee.com/crisprcut-drosophila/) |
+| *Aedes aegypti* | yellow fever mosquito | AaegL5.0 | 1,279 Mb | 14,623 | 146,204 | [`tdblab/crisprcut-aedes`](https://tirthadasbanerjee.com/crisprcut-aedes/) |
+| *Anopheles gambiae* | African malaria mosquito | idAnoGambNW_F1_1 | 264 Mb | 12,517 | 125,147 | [`tdblab/crisprcut-anopheles`](https://tirthadasbanerjee.com/crisprcut-anopheles/) |
+| *Bombyx mori* | domestic silkmoth | ASM3026992v2 | 462 Mb | 13,458 | 134,509 | [`tdblab/crisprcut-silkmoth`](https://tirthadasbanerjee.com/crisprcut-silkmoth/) |
+| *Danaus plexippus* | monarch butterfly | MEX_DaPlex | 245 Mb | 12,804 | 127,986 | [`tdblab/crisprcut-monarch`](https://tirthadasbanerjee.com/crisprcut-monarch/) |
+| *Heliconius melpomene* | postman butterfly | ASM5695672v1 | 298 Mb | 13,646 | 136,369 | [`tdblab/crisprcut-heliconius`](https://tirthadasbanerjee.com/crisprcut-heliconius/) |
+| *Homo sapiens* | human | GRCh38.p14 | 3,298 Mb | 24,098 | 240,074 | [`tdblab/crisprcut-human`](https://tirthadasbanerjee.com/crisprcut-human/) |
+| *Mus musculus* | house mouse | GRCm39 | 2,728 Mb | 22,835 | 227,744 | [`tdblab/crisprcut-mouse`](https://tirthadasbanerjee.com/crisprcut-mouse/) |
+| *Papilio machaon* | common yellow swallowtail | ilPapMach1.1 | 252 Mb | 13,379 | 133,715 | [`tdblab/crisprcut-papilio-machaon`](https://tirthadasbanerjee.com/crisprcut-papilio-machaon/) |
+| *Papilio xuthus* | Asian swallowtail butterfly | Pxut_1.1 | 224 Mb | 12,564 | 125,575 | [`tdblab/crisprcut-papilio-xuthus`](https://tirthadasbanerjee.com/crisprcut-papilio-xuthus/) |
 
 ## Deploying
 
@@ -55,8 +55,8 @@ things below start working, with no change to any other repository:
   "id": "mouse",
   "species": "Mus musculus",
   "common": "house mouse",
-  "url": "https://tirthadasbanerjee.com/crispcut-mouse/",
-  "repo": "tdblab/crispcut-mouse",
+  "url": "https://tirthadasbanerjee.com/crisprcut-mouse/",
+  "repo": "tdblab/crisprcut-mouse",
   "assembly": "GRCm39",
   "genome_mb": 2723,
   "genes": 21000,
@@ -67,9 +67,9 @@ things below start working, with no change to any other repository:
 
 `url` must end in a slash. The counts are only for the card on the front page.
 
-This repository is `tdblab/CrispCut`, and each species site asks it for the
+This repository is `tdblab/CRISPRCut`, and each species site asks it for the
 list at the `HUB` address near the top of that site's `assets/app.js`. If you
-move or rename the hub, change that one line in all four species sites.
+move or rename the hub, change that one line in all 14 species sites.
 
 ## How the search works
 
@@ -94,8 +94,8 @@ pipeline/        the tests for this page
 
 ```bash
 node pipeline/test_assets.js .
-node pipeline/test_hub.js . ../crispcut-bicyclus ../crispcut-zebrafish \
-     ../crispcut-killifish ../crispcut-seabass
+node pipeline/test_hub.js . ../crisprcut-bicyclus ../crisprcut-zebrafish \
+     ../crisprcut-killifish ../crisprcut-seabass
 ```
 
 The first checks that every file this page asks for is actually present, which
@@ -105,7 +105,7 @@ search, the links out, and what happens when a species cannot be reached.
 
 ## Hosting on GitHub Pages
 
-1. Create a repository named `crispcut` and push this folder at its root.
+1. Create a repository named `crisprcut` and push this folder at its root.
 2. Open **Settings → Pages**, set **Source** to *Deploy from a branch*, branch
    `main`, folder `/ (root)`, and save.
-3. The page appears at `https://tdblab.github.io/crispcut/` within a minute.
+3. The page appears at `https://tdblab.github.io/crisprcut/` within a minute.

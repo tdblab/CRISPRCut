@@ -15,20 +15,20 @@ SITES = sys.argv[2:]
 
 # repo name per species, which is also the address under the custom domain
 REPO = {
-    "Bicyclus anynana": "crispcut-bicyclus",
-    "Danio rerio": "crispcut-zebrafish",
-    "Nothobranchius furzeri": "crispcut-killifish",
-    "Lates calcarifer": "crispcut-seabass",
-    "Drosophila melanogaster": "crispcut-drosophila",
-    "Danaus plexippus": "crispcut-monarch",
-    "Papilio xuthus": "crispcut-papilio-xuthus",
-    "Papilio machaon": "crispcut-papilio-machaon",
-    "Heliconius melpomene": "crispcut-heliconius",
-    "Bombyx mori": "crispcut-silkmoth",
-    "Anopheles gambiae": "crispcut-anopheles",
-    "Aedes aegypti": "crispcut-aedes",
-    "Mus musculus": "crispcut-mouse",
-    "Homo sapiens": "crispcut-human",
+    "Bicyclus anynana": "crisprcut-bicyclus",
+    "Danio rerio": "crisprcut-zebrafish",
+    "Nothobranchius furzeri": "crisprcut-killifish",
+    "Lates calcarifer": "crisprcut-seabass",
+    "Drosophila melanogaster": "crisprcut-drosophila",
+    "Danaus plexippus": "crisprcut-monarch",
+    "Papilio xuthus": "crisprcut-papilio-xuthus",
+    "Papilio machaon": "crisprcut-papilio-machaon",
+    "Heliconius melpomene": "crisprcut-heliconius",
+    "Bombyx mori": "crisprcut-silkmoth",
+    "Anopheles gambiae": "crisprcut-anopheles",
+    "Aedes aegypti": "crisprcut-aedes",
+    "Mus musculus": "crisprcut-mouse",
+    "Homo sapiens": "crisprcut-human",
 }
 BASE = "https://tirthadasbanerjee.com/"
 
@@ -67,7 +67,7 @@ for site in SITES:
               file=sys.stderr)
         continue
     entries.append({
-        "id": REPO[sp].replace("crispcut-", ""),
+        "id": REPO[sp].replace("crisprcut-", ""),
         "species": sp,
         "common": m.get("common", ""),
         "url": BASE + REPO[sp] + "/",
@@ -83,7 +83,7 @@ entries.sort(key=lambda e: (FIRST.index(e["species"])
                             if e["species"] in FIRST else len(FIRST),
                             e["species"]))
 
-head = """/* The one list of CrispCut species.
+head = """/* The one list of CRISPRCut species.
 
    This file is the registry. The hub reads it, and every species site reads it
    too, so adding a species means editing this file only, in this repository.

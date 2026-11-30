@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build one CrispCut species from a genome FASTA and a RefSeq GTF.
+# Build one CRISPRCut species from a genome FASTA and a RefSeq GTF.
 #
 #   build_species.sh <workdir> <outdir> [scan threads] [primer workers]
 #

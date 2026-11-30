@@ -1,4 +1,4 @@
-/* CrispCut hub.
+/* CRISPRCut hub.
 
    The front door to the species sites. It holds no gene data of its own: it
    loads each species site's own search index over the network and searches
