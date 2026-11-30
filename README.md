@@ -1,5 +1,9 @@
-<img width="1120" height="300" alt="crisprcut-logo@2x" src="https://github.com/user-attachments/assets/940d15f0-214e-451c-a9f7-9e00695e539c" />
-
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <img src="assets/logo.svg" alt="CRISPRCut" width="360">
+  </picture>
+</p>
 
 # CRISPRCut
 
@@ -17,7 +21,7 @@ Live at **https://tirthadasbanerjee.com/CRISPRCut/**
 
 ## The species
 
-14 species, 245,749 coding genes, 2,454,954 published guides, every one scanned against its whole genome.
+16 species, 287,002 coding genes, 2,866,099 published guides, every one scanned against its whole genome.
 
 | Species | Common name | Assembly | Genome | Genes | Guides | Repository |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,6 +32,7 @@ Live at **https://tirthadasbanerjee.com/CRISPRCut/**
 | *Drosophila melanogaster* | fruit fly | Release 6 plus ISO1 MT | 144 Mb | 13,985 | 139,508 | [`tdblab/crisprcut-drosophila`](https://tirthadasbanerjee.com/crisprcut-drosophila/) |
 | *Aedes aegypti* | yellow fever mosquito | AaegL5.0 | 1,279 Mb | 14,623 | 146,204 | [`tdblab/crisprcut-aedes`](https://tirthadasbanerjee.com/crisprcut-aedes/) |
 | *Anopheles gambiae* | African malaria mosquito | idAnoGambNW_F1_1 | 264 Mb | 12,517 | 125,147 | [`tdblab/crisprcut-anopheles`](https://tirthadasbanerjee.com/crisprcut-anopheles/) |
+| *Arabidopsis thaliana* | thale cress | TAIR10.1 | 120 Mb | 27,549 | 274,165 | [`tdblab/crisprcut-arabidopsis`](https://tirthadasbanerjee.com/crisprcut-arabidopsis/) |
 | *Bombyx mori* | domestic silkmoth | ASM3026992v2 | 462 Mb | 13,458 | 134,509 | [`tdblab/crisprcut-silkmoth`](https://tirthadasbanerjee.com/crisprcut-silkmoth/) |
 | *Danaus plexippus* | monarch butterfly | MEX_DaPlex | 245 Mb | 12,804 | 127,986 | [`tdblab/crisprcut-monarch`](https://tirthadasbanerjee.com/crisprcut-monarch/) |
 | *Heliconius melpomene* | postman butterfly | ASM5695672v1 | 298 Mb | 13,646 | 136,369 | [`tdblab/crisprcut-heliconius`](https://tirthadasbanerjee.com/crisprcut-heliconius/) |
@@ -35,12 +40,13 @@ Live at **https://tirthadasbanerjee.com/CRISPRCut/**
 | *Mus musculus* | house mouse | GRCm39 | 2,728 Mb | 22,835 | 227,744 | [`tdblab/crisprcut-mouse`](https://tirthadasbanerjee.com/crisprcut-mouse/) |
 | *Papilio machaon* | common yellow swallowtail | ilPapMach1.1 | 252 Mb | 13,379 | 133,715 | [`tdblab/crisprcut-papilio-machaon`](https://tirthadasbanerjee.com/crisprcut-papilio-machaon/) |
 | *Papilio xuthus* | Asian swallowtail butterfly | Pxut_1.1 | 224 Mb | 12,564 | 125,575 | [`tdblab/crisprcut-papilio-xuthus`](https://tirthadasbanerjee.com/crisprcut-papilio-xuthus/) |
+| *Wolffia australiana* | watermeal | ASM2967742v1 | 359 Mb | 13,704 | 136,980 | [`tdblab/crisprcut-wolffia`](https://tirthadasbanerjee.com/crisprcut-wolffia/) |
 
 ## Deploying
 
-[DEPLOY.md](DEPLOY.md) has the full steps: creating the five repositories,
-pushing each one, turning on Pages, and replacing an earlier single-species
-site without breaking links people already have.
+[DEPLOY.md](DEPLOY.md) has the full steps: creating a species repository,
+pushing it, turning on Pages, and updating this hub so every site picks the
+new species up.
 
 ## Adding a species
 
@@ -70,7 +76,7 @@ things below start working, with no change to any other repository:
 
 This repository is `tdblab/CRISPRCut`, and each species site asks it for the
 list at the `HUB` address near the top of that site's `assets/app.js`. If you
-move or rename the hub, change that one line in all 14 species sites.
+move or rename the hub, change that one line in all 16 species sites.
 
 ## How the search works
 

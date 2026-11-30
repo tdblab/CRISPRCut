@@ -29,6 +29,8 @@ REPO = {
     "Aedes aegypti": "crisprcut-aedes",
     "Mus musculus": "crisprcut-mouse",
     "Homo sapiens": "crisprcut-human",
+    "Arabidopsis thaliana": "crisprcut-arabidopsis",
+    "Wolffia australiana": "crisprcut-wolffia",
 }
 BASE = "https://tirthadasbanerjee.com/"
 

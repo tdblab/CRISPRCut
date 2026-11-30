@@ -9,5 +9,5 @@
     <polygon points="17,16 10.8,12.8 10.8,19.2" fill="#F7F2E6" stroke="#2A2118" stroke-width="1" />
   </g></g>
   <text x="147.2" y="88.424" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="700" font-size="70" letter-spacing="-1" fill="#2A2118">CRISPRCut</text>
-  <text x="147.2" y="128.424" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#626E72">CRISPR guides for every gene</text>
+  <text x="147.2" y="128.424" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#626E72">Every coding gene, already scored</text>
 </svg>

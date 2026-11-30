@@ -98,6 +98,18 @@ __cc("species", [
     "top_pct": 93.5
   },
   {
+    "id": "arabidopsis",
+    "species": "Arabidopsis thaliana",
+    "common": "thale cress",
+    "url": "https://tirthadasbanerjee.com/crisprcut-arabidopsis/",
+    "repo": "tdblab/crisprcut-arabidopsis",
+    "assembly": "TAIR10.1",
+    "genome_mb": 120,
+    "genes": 27549,
+    "guides": 274165,
+    "top_pct": 97.1
+  },
+  {
     "id": "silkmoth",
     "species": "Bombyx mori",
     "common": "domestic silkmoth",
@@ -180,5 +192,17 @@ __cc("species", [
     "genes": 12564,
     "guides": 125575,
     "top_pct": 97.6
+  },
+  {
+    "id": "wolffia",
+    "species": "Wolffia australiana",
+    "common": "watermeal",
+    "url": "https://tirthadasbanerjee.com/crisprcut-wolffia/",
+    "repo": "tdblab/crisprcut-wolffia",
+    "assembly": "ASM2967742v1",
+    "genome_mb": 359,
+    "genes": 13704,
+    "guides": 136980,
+    "top_pct": 93.8
   }
 ]);

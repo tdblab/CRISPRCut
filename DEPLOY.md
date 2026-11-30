@@ -1,109 +1,39 @@
-# Deploying CRISPRCut with GitHub Desktop
+# Adding the two plant species to CRISPRCut
 
-Fifteen repositories under `tdblab`: one hub and fourteen species. Each species is
-separate because one genome runs to hundreds of megabytes, and GitHub
-recommends a repository stay under about 1 GB.
+CRISPRCut is seventeen repositories under `tdblab`: one hub and sixteen
+species. Fourteen of the species are already live. This round adds two:
+
+| Repository | Species |
+| --- | --- |
+| `crisprcut-arabidopsis` | *Arabidopsis thaliana* |
+| `crisprcut-wolffia` | *Wolffia australiana* |
 
 Your GitHub Pages is served on your own domain, so everything appears under
 `https://tirthadasbanerjee.com/`, not `tdblab.github.io`. That domain is set on
 your `tdblab.github.io` repository, not on any of these, so nothing below
 touches it.
 
-| Repository | Species | Unzips to |
-| --- | --- | --- |
-| `CRISPRCut` | the hub, no gene data | `crisprcut` |
-| `crisprcut-bicyclus` | *Bicyclus anynana* | `site` |
-| `crisprcut-zebrafish` | *Danio rerio* | `site-zf` |
-| `crisprcut-killifish` | *Nothobranchius furzeri* | `site-kf` |
-| `crisprcut-seabass` | *Lates calcarifer* | `site-sb` |
-| `crisprcut-drosophila` | *Drosophila melanogaster* | `site-dm` |
-| `crisprcut-aedes` | *Aedes aegypti* | `site-aa` |
-| `crisprcut-anopheles` | *Anopheles gambiae* | `site-ag` |
-| `crisprcut-silkmoth` | *Bombyx mori* | `site-bm` |
-| `crisprcut-monarch` | *Danaus plexippus* | `site-dp` |
-| `crisprcut-heliconius` | *Heliconius melpomene* | `site-hm` |
-| `crisprcut-human` | *Homo sapiens* | `site-hs` |
-| `crisprcut-mouse` | *Mus musculus* | `site-mm` |
-| `crisprcut-papilio-machaon` | *Papilio machaon* | `site-pm` |
-| `crisprcut-papilio-xuthus` | *Papilio xuthus* | `site-px` |
+Three zips come with this round:
 
-Every repository is renamed from the old `CrispCut` spelling to `CRISPRCut`,
-so the addresses change with it. Rename the repositories on GitHub **before**
-pushing these files, or the hub will point at pages that do not exist yet.
-
-Old links stop working once a repository is renamed. GitHub forwards the
-repository page itself, but it does not forward GitHub Pages addresses, so
-anything already shared that points at `/CrispCut/` needs updating.
-
-The species folder names must match exactly, because the hub's `species.js`
-points at those addresses.
-
-## Step 1: rename the repositories, then update the hub
-
-Do the renaming first, on GitHub, in a browser. For each repository open it,
-go to **Settings**, and change the name at the top:
-
-| Old name | New name |
+| Zip | Goes to |
 | --- | --- |
-| `CrispCut` | `CRISPRCut` |
-| `crispcut-bicyclus` | `crisprcut-bicyclus` |
-| `crispcut-<species>` | `crisprcut-<species>` for all the rest |
+| `crisprcut-hub.zip` | the existing `CRISPRCut` repository |
+| `crisprcut-arabidopsis.zip` | a new repository |
+| `crisprcut-wolffia.zip` | a new repository |
 
-GitHub Desktop picks the new name up on its own, though you may need to use
-**Repository, Repository settings** if it looks confused. The local folder on
-your machine keeps its old name unless you rename it yourself, which is fine
-and changes nothing.
+The repository names must match the table exactly, because the hub's
+`species.js` points at those addresses.
 
-With that done, update the hub's contents:
+Do the hub last if you would rather the cards never point at a page that is
+not up yet. Doing it first is fine too: the hub says "Could not reach" next to
+a species until its Pages build finishes, and sorts itself out on its own.
 
-1. Unzip `crisprcut-hub.zip`. It gives a folder called `crisprcut`. Keep it aside
-   for a moment; you only need what is inside it.
-2. Open the `CRISPRCut` folder on your machine. Delete everything in it **except
-   the hidden `.git` folder**. If you cannot see `.git`, turn on hidden items in
-   File Explorer's View menu, so you can be sure you are leaving it alone. That
-   folder is what connects this copy to GitHub; deleting it would make Desktop
-   forget the repository.
-3. Copy everything from inside the unzipped `crisprcut` folder into the now-empty
-   `CRISPRCut` folder. You want `index.html`, `species.js`, `assets`, `pipeline`,
-   `README.md`, `DEPLOY.md` and the hidden `.nojekyll` sitting directly in
-   `CRISPRCut`, not a `crisprcut` folder inside it.
-4. In GitHub Desktop, select the `CRISPRCut` repository. It will list a long set
-   of deleted files and a few added ones. That is right: the old Bicyclus data
-   is going, the hub is arriving.
-5. Type a summary such as `Replace with CRISPRCut hub` and click
-   **Commit to main**.
-6. Click **Push origin**.
-7. Wait a minute or two, then open `https://tirthadasbanerjee.com/CRISPRCut/`.
-   You should see the 14 species cards. The search will say it cannot reach
-   them yet, which is expected until step 2.
+## Step 1: the two new species
 
-Pages is already switched on for this repository, so there is nothing to
-configure.
+Do these one at a time, Arabidopsis first.
 
-## Step 2: the species, same recipe each time
-
-Do these one at a time. Bicyclus first, so the hub has something to find.
-
-1. Unzip the species zip. Each one unpacks to a working folder name of mine, so
-   **rename that folder** to the repository name:
-
-   | Zip | Unzips to | Rename the folder to |
-   | --- | --- | --- |
-   | `crisprcut-bicyclus.zip` | `site` | `crisprcut-bicyclus` |
-   | `crisprcut-zebrafish.zip` | `site-zf` | `crisprcut-zebrafish` |
-   | `crisprcut-killifish.zip` | `site-kf` | `crisprcut-killifish` |
-   | `crisprcut-seabass.zip` | `site-sb` | `crisprcut-seabass` |
-   | `crisprcut-drosophila.zip` | `site-dm` | `crisprcut-drosophila` |
-   | `crisprcut-aedes.zip` | `site-aa` | `crisprcut-aedes` |
-   | `crisprcut-anopheles.zip` | `site-ag` | `crisprcut-anopheles` |
-   | `crisprcut-silkmoth.zip` | `site-bm` | `crisprcut-silkmoth` |
-   | `crisprcut-monarch.zip` | `site-dp` | `crisprcut-monarch` |
-   | `crisprcut-heliconius.zip` | `site-hm` | `crisprcut-heliconius` |
-   | `crisprcut-human.zip` | `site-hs` | `crisprcut-human` |
-   | `crisprcut-mouse.zip` | `site-mm` | `crisprcut-mouse` |
-   | `crisprcut-papilio-machaon.zip` | `site-pm` | `crisprcut-papilio-machaon` |
-   | `crisprcut-papilio-xuthus.zip` | `site-px` | `crisprcut-papilio-xuthus` |
-
+1. Unzip the species zip. It unpacks to a folder already named after its
+   repository, such as `crisprcut-arabidopsis`, so there is nothing to rename.
    Put it next to your other repositories, in the same folder `CRISPRCut` sits in.
 2. In GitHub Desktop: **File → Add local repository**, **Choose...**, pick that
    folder.
@@ -112,9 +42,9 @@ Do these one at a time. Bicyclus first, so the hub has something to find.
 4. In the dialog: leave **Name** as it is, leave **Git ignore** on **None**, and
    leave **License** on **None**. Git ignore must stay None, or it will quietly
    leave files out. Click **Create repository**.
-5. Type a summary such as `Guide atlas: Bicyclus anynana` and click
-   **Commit to main**. On the bigger three this takes a few minutes while
-   Desktop reads 14,000 to 29,000 files, and it may look frozen. Let it run.
+5. Type a summary such as `Guide atlas: Arabidopsis thaliana` and click
+   **Commit to main**. Desktop reads tens of thousands of files here and may
+   look frozen for a few minutes. Let it run.
 6. Click **Publish repository** at the top. In the dialog, **untick "Keep this
    code private"**, then click **Publish repository**. The upload is a few
    hundred megabytes, so give it time.
@@ -122,34 +52,57 @@ Do these one at a time. Bicyclus first, so the hub has something to find.
    the left sidebar. Under Build and deployment set Source to **Deploy from a
    branch**, Branch to **main**, folder to **/ (root)**, and click **Save**.
 8. Wait a minute or two, then open its address, for example
-   `https://tirthadasbanerjee.com/crisprcut-bicyclus/`.
+   `https://tirthadasbanerjee.com/crisprcut-arabidopsis/`.
 
-Repeat for each remaining species in the table above. They are independent, so you can stop after a few and carry on another day; the hub shows whichever are up and offers a direct link for the rest.
+Then repeat all eight steps for `crisprcut-wolffia`.
 
-Zebrafish will warn that `data/guides_top.tsv` is 55.7 MB. Git warns above
-50 MiB and the push still goes through; the hard limit is 100 MiB.
+Arabidopsis will warn that `data/guides_top.tsv` is 53 MB. Git warns
+above 50 MiB and the push still goes through; the hard limit is 100 MiB.
+Zebrafish gave the same warning when you pushed it.
+
+## Step 2: the hub
+
+The hub is the only place the species list lives, so the fourteen sites
+already up start showing the two new ones in their dropdown as soon as this is
+pushed. You do not touch those fourteen repositories at all.
+
+1. Unzip `crisprcut-hub.zip`. It gives a folder called `CRISPRCut`. Keep it
+   aside for a moment; you only need what is inside it.
+2. Open the `CRISPRCut` folder on your machine. Delete everything in it **except
+   the hidden `.git` folder**. If you cannot see `.git`, turn on hidden items in
+   File Explorer's View menu, so you can be sure you are leaving it alone. That
+   folder is what connects this copy to GitHub; deleting it would make Desktop
+   forget the repository.
+3. Copy everything from inside the unzipped `CRISPRCut` folder into the now-empty
+   `CRISPRCut` folder. You want `index.html`, `species.js`, `assets`, `pipeline`,
+   `README.md`, `DEPLOY.md` and the hidden `.nojekyll` sitting directly in
+   `CRISPRCut`, not a second `CRISPRCut` folder inside it.
+4. In GitHub Desktop, select the `CRISPRCut` repository. It will list a handful
+   of changed files, `species.js` among them.
+5. Type a summary such as `Add Arabidopsis and Wolffia` and click
+   **Commit to main**.
+6. Click **Push origin**.
+
+Pages is already switched on for this repository, so there is nothing to
+configure.
 
 ## Step 3: check the whole thing
 
-1. Open `https://tirthadasbanerjee.com/CRISPRCut/` and search `sox2`. Hits should
-   come back from all 14 species at once.
-2. Click one. It should open that species site at that gene, showing guides.
-3. On a species page, the dropdown in the header should list the other three and
-   "All species".
+1. Open `https://tirthadasbanerjee.com/CRISPRCut/`. You should see 16 species
+   cards, with Arabidopsis and Wolffia among them.
+2. Search `LFY` there. Arabidopsis should answer, and Wolffia should answer with
+   its own gene carrying the Arabidopsis name.
+3. Click one. It should open that species site at that gene, showing guides.
+4. On any species page, old ones included, the dropdown in the header should now
+   list 16 species and "All species".
 
-If the dropdown is missing, the hub has not finished building or its address has
-changed. If the hub says "Could not reach" a species, that species' Pages build
-has not finished yet.
-
-## Step 4: link it from your site
-
-Add a link to `https://tirthadasbanerjee.com/CRISPRCut/` under the tools section
-of your homepage, so the hub is the single entry point rather than any one
-species.
+If the dropdown still shows 14, the hub has not finished building. If the hub
+says "Could not reach" a species, that species' Pages build has not finished
+yet. Either way, wait a minute and press Ctrl+F5.
 
 ## Adding the next species later
 
-`species.js` in this repository is the only list. Add an entry, commit, push,
+`species.js` in the hub repository is the only list. Add an entry, commit, push,
 and both the hub and every species site pick it up. Nothing else changes.
 
 ## If something goes wrong
@@ -171,5 +124,4 @@ and both the hub and every species site pick it up. Nothing else changes.
 * **A file is rejected as over 100 MB**: nothing in these builds is that large,
   so check you have not copied a genome FASTA in by accident. The builds contain
   no genome files.
-* **The old Bicyclus pages still show at /CRISPRCut/**: your browser cached them.
-  Press Ctrl+F5 once.
+* **The hub still shows 14 species**: your browser cached it. Press Ctrl+F5 once.

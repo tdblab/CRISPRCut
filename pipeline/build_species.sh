@@ -100,6 +100,10 @@ python3 -I $S/build_site.py "$W" "$OUT" 10 20 species.json > build.log 2>&1 \
   || die "build_site (see $W/build.log)"
 tail -3 build.log | sed 's/^/    /'
 
+# The README ships with every species, so the paragraph naming the species
+# has to be rewritten for this one before anything is checked or packed.
+python3 -I $S/readme_species.py "$OUT" || die "readme_species"
+
 say "8/8 checking the result"
 node "$OUT/pipeline/test_assets.js" "$OUT" | tail -1 | sed 's/^/    /'
 node "$OUT/pipeline/test_ui.js" "$OUT" | tail -1 | sed 's/^/    /'
