@@ -104,22 +104,6 @@ assets/mark.svg  logo mark, also the tab icon
 pipeline/        the tests for this page
 ```
 
-## Checking it
+## License
 
-```bash
-node pipeline/test_assets.js .
-node pipeline/test_hub.js . ../crisprcut-bicyclus ../crisprcut-zebrafish \
-     ../crisprcut-killifish ../crisprcut-seabass
-```
-
-The first checks that every file this page asks for is actually present, which
-is what goes wrong if the folder is split up. The second renders this page
-against the real species sites on disk and checks the cards, the cross-species
-search, the links out, and what happens when a species cannot be reached.
-
-## Hosting on GitHub Pages
-
-1. Create a repository named `crisprcut` and push this folder at its root.
-2. Open **Settings → Pages**, set **Source** to *Deploy from a branch*, branch
-   `main`, folder `/ (root)`, and save.
-3. The page appears at `https://tdblab.github.io/crisprcut/` within a minute.
+MIT License, © 2026 Tirtha Das Banerjee
