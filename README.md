@@ -7,6 +7,13 @@
 
 # CRISPRCut
 
+
+
+
+https://github.com/user-attachments/assets/cc284efa-c3e7-4aa1-a2f6-40675d543a26
+
+
+
 Precomputed, off-target-verified SpCas9 guides for every protein-coding gene of
 a genome, each one paired with primers for amplicon sequencing. Built for
 non-model organisms, where no such resource exists.
